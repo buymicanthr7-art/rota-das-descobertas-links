@@ -178,8 +178,7 @@ let filter = "all";
 const chipDefs = [["all", "Todos", ""], ["ok", "Vale a pena", "var(--ok)"], ["mid", "Depende", "var(--mid)"], ["no", "Não compre", "var(--no)"]];
 const renderChips = () => {
   $("chips").innerHTML = chipDefs.map(([k, t, c]) => {
-    const n = k === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.verdict === k).length;
-    return `<button class="chip" type="button" data-k="${k}" aria-pressed="${filter === k}">${c ? `<span class="dot" style="background:${c}"></span>` : ""}${t} (${n})</button>`;
+    return `<button class="chip" type="button" data-k="${k}" aria-pressed="${filter === k}">${c ? `<span class="dot" style="background:${c}"></span>` : ""}${t}</button>`;
   }).join("");
 };
 const render = () => {
