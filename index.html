@@ -37,6 +37,7 @@ h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:
 .social svg{width:20px;height:20px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;min-height:56px;padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;text-align:center}
 .cta:hover{background:var(--brand);color:var(--brand-ink)}
+.cta[hidden]{display:none}
 .cta svg{width:22px;height:22px;flex:none}
 .search{position:relative;margin:24px 0 0}
 .search svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--soft);pointer-events:none}
@@ -107,24 +108,19 @@ const SITE = {
   tagline: "Eu testo de verdade e digo se vale a pena. Ache aqui o produto que você viu no vídeo.",
   avatar: "",            // ex.: "foto.jpg" (deixe vazio para mostrar as iniciais)
   social: {
-    instagram: "https://instagram.com/",
-    tiktok: "https://tiktok.com/",
-    facebook: "https://facebook.com/",
+    instagram: "https://instagram.com/rota_das_descobertas",
+    tiktok: "",
+    facebook: "",
     youtube: ""
   },
   cta: { text: "", url: "" }, // ex.: { text: "Entre no grupo de ofertas do WhatsApp", url: "https://chat.whatsapp.com/..." }
-  isSample: true          // mude para false quando colocar seus produtos
+  isSample: false         // mude para true para mostrar o aviso de exemplos
 };
 
 /* veredito: "ok" = Vale a pena · "mid" = Depende · "no" = Não compre
    link: seu link de afiliado. Em "no", use o link do vídeo ou de uma alternativa melhor. */
 const PRODUCTS = [
-  { video: 6, name: "Mini aspirador portátil sem fio", store: "Shopee", verdict: "ok", link: "https://shopee.com.br/", img: "" },
-  { video: 5, name: "Garrafa térmica com display de temperatura", store: "Mercado Livre", verdict: "mid", link: "https://www.mercadolivre.com.br/", img: "", note: "Boa, mas o display descarrega rápido." },
-  { video: 4, name: "Escova alisadora 3 em 1", store: "Amazon", verdict: "no", link: "https://www.amazon.com.br/", img: "", note: "Esquenta pouco. Veja a alternativa que indico." },
-  { video: 3, name: "Luminária LED de mesa com carregador", store: "Shopee", verdict: "ok", link: "https://shopee.com.br/", img: "" },
-  { video: 2, name: "Organizador de cabos magnético", store: "Shopee", verdict: "ok", link: "https://shopee.com.br/", img: "" },
-  { video: 1, name: "Soprador de ar portátil", store: "Shopee", verdict: "ok", link: "https://shopee.com.br/", img: "" }
+  { video: 1, name: "Soprador de folhas sem fio Raijin Turbo Jet", store: "Mercado Livre", verdict: "ok", link: "https://meli.la/1xaW7Et", img: "https://http2.mlstatic.com/D_Q_NP_2X_694257-MLB111299052099_052026-V.webp", note: "Aprovadíssimo no teste." }
 ];
 /* ========================== */
 
