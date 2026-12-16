@@ -62,6 +62,10 @@ h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:
 .stamp{font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;border:1.5px solid currentColor;white-space:nowrap}
 .v-ok{color:var(--ok)}.v-mid{color:var(--mid)}.v-no{color:var(--no)}
 .go{font-weight:700;font-size:14px;white-space:nowrap;color:var(--brand)}
+.alt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-size:14px;font-weight:700;color:var(--ink)}
+.alt:hover,.alt:focus-visible{border-color:var(--brand)}
+.alt b{color:var(--brand)}
+.alt:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .note{font-size:14px;color:var(--soft);margin:4px 0 0}
 .empty{text-align:center;color:var(--soft);padding:28px 8px;border:1.5px dashed var(--line);border-radius:16px}
 footer{margin:28px 0 0;padding:22px 0 36px;border-top:1.5px solid var(--line);font-size:14px;color:var(--soft);text-align:center}
@@ -121,10 +125,10 @@ const SITE = {
 /* veredito: "ok" = Vale a pena · "mid" = Depende · "no" = Não compre
    link: seu link de afiliado. Em "no", use o link do vídeo ou de uma alternativa melhor. */
 const PRODUCTS = [
-  { video: 1, name: "Soprador de folhas sem fio Raijin Turbo Jet", store: "Mercado Livre", verdict: "ok", link: "https://meli.la/1xaW7Et", img: "https://http2.mlstatic.com/D_Q_NP_2X_694257-MLB111299052099_052026-V.webp", note: "Aprovadíssimo no teste." },
-  { video: 2, name: "Limpadora de pisos sem fio Smart Floor Polishop", store: "Polishop", verdict: "ok", link: "https://minha.polishop.com.br/r/bj5xmao7", img: "limpadora-smart-floor.jpg", note: "Limpou ovo com casca e café no teste." },
+  { video: 1, name: "Soprador de folhas sem fio Raijin Turbo Jet", store: "Mercado Livre", verdict: "ok", link: "https://meli.la/1xaW7Et", shopee: "https://s.shopee.com.br/2gDXSITLdm", img: "https://http2.mlstatic.com/D_Q_NP_2X_694257-MLB111299052099_052026-V.webp", note: "Aprovadíssimo no teste." },
+  { video: 2, name: "Limpadora de pisos sem fio Smart Floor Polishop", store: "Polishop", verdict: "ok", link: "https://minha.polishop.com.br/r/bj5xmao7", shopee: "https://s.shopee.com.br/20xqf6Qbqt", img: "limpadora-smart-floor.jpg", note: "Limpou ovo com casca e café no teste." },
   { video: 3, name: "Compressor de Ar Portátil", store: "Mercado Livre", verdict: "ok", link: "https://meli.la/21Y9fUs", img: "compressor-ar-portatil.jpg", note: "Calibrou o pneu da moto e desligou sozinho." },
-  { video: 4, name: "Cafeteira Elétrica Programável Electrolux Digital 38 Xícaras", store: "Mercado Livre", verdict: "ok", link: "https://meli.la/21rPEWK", img: "cafeteira-electrolux.jpg", note: "Programei de noite e ela passou o café sozinha na hora marcada." }
+  { video: 4, name: "Cafeteira Elétrica Programável Electrolux Digital 38 Xícaras", store: "Mercado Livre", verdict: "ok", link: "https://meli.la/21rPEWK", shopee: "https://s.shopee.com.br/3VmeRsl1yT", img: "cafeteira-electrolux.jpg", note: "Programei de noite e ela passou o café sozinha na hora marcada." }
 ];
 /* ========================== */
 
@@ -189,7 +193,7 @@ const render = () => {
   const q = norm(raw.replace(/^#/, ""));
   const items = PRODUCTS
     .filter(p => filter === "all" || p.verdict === filter)
-    .filter(p => !q || norm(p.name).includes(q) || String(p.video) === q || norm(p.store || "").includes(q))
+    .filter(p => !q || norm(p.name).includes(q) || String(p.video) === q || norm(p.store || "").includes(q) || (p.shopee && norm("shopee").includes(q)))
     .sort((a, b) => b.video - a.video);
   $("count").textContent = items.length === 1 ? "1 produto" : `${items.length} produtos`;
   $("list").innerHTML = items.length ? items.map(p => {
@@ -200,7 +204,8 @@ const render = () => {
       <span><p class="name">${esc(p.name)}</p>
         <span class="meta"><span class="stamp ${vc}">${vt}</span><span>Vídeo #${esc(p.video)}</span>${p.store ? `<span>${esc(p.store)}</span>` : ""}</span>
         ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}</span>
-      <span class="go">${p.verdict === "no" ? "Ver por quê" : "Ver oferta"} ›</span></a></li>`;
+      <span class="go">${p.verdict === "no" ? "Ver por quê" : (p.shopee && p.store ? esc(p.store) : "Ver oferta")} ›</span></a>${p.shopee && p.verdict !== "no" ? `
+      <a class="alt" href="${esc(p.shopee)}" target="_blank" rel="noopener sponsored"><span>Prefere comprar na Shopee?</span><b>Ver na Shopee ›</b></a>` : ""}</li>`;
   }).join("") : `<li class="empty">Nada encontrado para “${esc(raw)}”. Tente outro nome ou o número do vídeo.</li>`;
 };
 $("chips").addEventListener("click", e => {
